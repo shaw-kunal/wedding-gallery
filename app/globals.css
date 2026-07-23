@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury wedding palette — "H S% L%" so Tailwind can add alpha. */
+    --warm-white: 40 33% 97%;
+    --ivory: 39 30% 93%;
+    --champagne: 38 50% 79%;
+    --gold: 38 48% 55%;
+    --rose-gold: 5 30% 72%;
+    --soft-black: 30 12% 7%;
+    --muted-gray: 30 6% 42%;
+
+    /* shadcn-style semantic tokens */
+    --background: 40 33% 97%;
+    --foreground: 30 12% 7%;
+    --border: 30 12% 7%;
+    --ring: 38 48% 55%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-warmwhite text-soft antialiased;
+    font-feature-settings: "ss01", "cv01";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-gold/25 text-soft;
+  }
+
+  /* Elegant, unobtrusive focus ring for keyboard users. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  /* Hairline balanced headings for large display type. */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Respect reduced-motion globally as a safety net over per-component guards. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lightbox: match the album's warm styling. */
+.yarl__thumbnails_thumbnail {
+  border: 1px solid rgba(198, 161, 91, 0.35);
+  background: transparent;
+}
+.yarl__thumbnails_thumbnail_active {
+  border-color: rgba(198, 161, 91, 0.9);
+}
+.yarl__counter {
+  color: rgba(251, 249, 246, 0.85);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
